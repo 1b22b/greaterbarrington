@@ -371,14 +371,39 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Form submission
+        // Form submission: open the visitor's email app with the message
+        // addressed to Greater Barrington Press (mailto).
+        const CONTACT_EMAIL = 'bbray@newrivergenealogy.org';
+
         function handleSubmit(event) {
             event.preventDefault();
-            alert('Thank you for your message! ');
-            event.target.reset();
+            const form = event.target;
+            const name = form.elements['name'].value.trim();
+            const email = form.elements['email'].value.trim();
+            const subjectField = form.elements['subject'].value.trim();
+            const message = form.elements['message'].value.trim();
+
+            const subject = subjectField || ('Website message from ' + (name || 'a visitor'));
+            const body = message + '\n\n--\n' + 'Name: ' + name + '\n' + 'Email: ' + email;
+            const mailto = 'mailto:' + CONTACT_EMAIL
+                + '?subject=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body);
+
+            const status = document.getElementById('formStatus');
+            if (status) {
+                status.textContent = 'Your email app should now open with your message addressed to ';
+                const link = document.createElement('a');
+                link.href = 'mailto:' + CONTACT_EMAIL;
+                link.textContent = CONTACT_EMAIL;
+                status.appendChild(link);
+                status.appendChild(document.createTextNode('. If nothing opened, please email us directly at that address.'));
+                status.hidden = false;
+            }
+
+            window.location.href = mailto;
         }
 
         // Initialize
         updateCoverflow();
-        container.focus();
+        // (no autofocus on load, so no focus outline is drawn around the carousel)
         startAutoplay();

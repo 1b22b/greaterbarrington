@@ -3,216 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greater Barrington Press</title>
+    <title>Greater Barrington Press | History Books and Excerpts</title>
+    <meta name="description" content="Greater Barrington Press publishes history books by Brian Bray, including Frontiers of the Lower James River. Read free excerpts, research papers, and news.">
+    <meta property="og:title" content="Greater Barrington Press">
+    <meta property="og:description" content="History books by Brian Bray, including Frontiers of the Lower James River, with free excerpts and research papers.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Greater Barrington Press">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
     <link href="css.css" rel="stylesheet">
-
 </head>
 <body>
     <!-- Header -->
     <header class="header" id="header">
-        <a href="#home" class="logo-container">
+        <a href="#titles" class="logo-container">
             <div class="logo">
-                <img src="" height="100%"></img>
+                <img src="logo.webp" alt="Greater Barrington Press">
             </div>
             <div class="logo-text">Greater Barrington Press</div>
         </a>
-        
+
         <nav class="main-menu" id="mainMenu">
-            <a href="#titles" class="menu-item">Books</a>
-            <a href="#home" class="menu-item active">Articles</a>
+            <a href="#titles" class="menu-item active">Books</a>
+            <a href="#resources" class="menu-item">Resources</a>
             <a href="#articles" class="menu-item">News</a>
-            <a href="#contact" target="_blank" rel="noopener noreferrer" class="menu-item external">Contact</a>
+            <a href="#contact" class="menu-item">Contact</a>
         </nav>
-        
-        <div class="menu-toggle" id="menuToggle">
+
+        <div class="menu-toggle" id="menuToggle" role="button" aria-label="Menu" tabindex="0">
             <span></span>
             <span></span>
             <span></span>
         </div>
     </header>
 
-
     <!-- Titles Section -->
     <section id="titles" class="section">
         <div class="coverflow-wrapper">
-
-		<div class="info">
-                <h2 id="current-title">Frontiers of the Lower James River: Volume 1</h2>
+            <div class="info">
+                <h2 id="current-title">Frontiers of the Lower James River, Part One</h2>
                 <p id="current-description">Frontiers preceding Jamestown, from the ice age until 1606.</p>
             </div>
+
             <div class="coverflow-container" tabindex="0">
                 <div class="coverflow" id="coverflow">
                     <div class="coverflow-item" data-index="0">
                         <div class="cover image-loading">
-                            <img src="images/rolling-sand-dunes.jpg" alt="Prehistoric Discoveries in Wayne County, Michigan" loading="lazy">
+                            <img src="images/rolling-sand-dunes.webp" alt="Prehistoric Discoveries in Wayne County, Michigan" loading="lazy">
                         </div>
                         <div class="reflection"></div>
                     </div>
                     <div class="coverflow-item" data-index="1">
                         <div class="cover image-loading">
-                            <img src="images/starry-night.jpg" alt="Starry Night" loading="lazy">
+                            <img src="images/starry-night.webp" alt="Starry Night" loading="lazy">
                         </div>
                         <div class="reflection"></div>
                     </div>
                     <div class="coverflow-item" data-index="2">
                         <div class="cover image-loading">
-                            <img src="images/starry-night.jpg" alt="Starry Night" loading="lazy">
+                            <img src="images/starry-night.webp" alt="Starry Night" loading="lazy">
                         </div>
                         <div class="reflection"></div>
                     </div>
                     <div class="coverflow-item" data-index="3">
                         <div class="cover image-loading">
-                            <a href="pages/fljr1.html"><img src="images/vol1.png" alt="Frontiers of the Lower James Part 1" loading="lazy"></a>
+                            <a href="pages/fljr1.html"><img src="images/vol1.webp" alt="Frontiers of the Lower James River, Part One" loading="lazy"></a>
                         </div>
                         <div class="reflection"></div>
                     </div>
                     <div class="coverflow-item" data-index="4">
                         <div class="cover image-loading">
-                            <img src="images/vol2.png" alt="Frontiers of the Lower James Part 2" loading="lazy">
+                            <img src="images/vol2.webp" alt="Frontiers of the Lower James River, Part Two" loading="lazy">
                         </div>
                         <div class="reflection"></div>
                     </div>
                     <div class="coverflow-item" data-index="5">
                         <div class="cover image-loading">
-                            <img src="images/vol2.png" alt="Frontiers of the Lower James Part 2" loading="lazy">
+                            <img src="images/vol2.webp" alt="Frontiers of the Lower James River, Part Two" loading="lazy">
                         </div>
-                   
                         <div class="reflection"></div>
                     </div>
                 </div>
 
-                <button class="nav-button prev" onclick="navigate(-1)">‹</button>
-                <button class="nav-button next" onclick="navigate(1)">›</button>
-
-                <div class="dots-container" id="dots"></div>
-                
-                <!-- Play/Pause Button -->
-                <button class="play-pause-button" id="playPauseBtn" onclick="toggleAutoplay()">
-                    <span class="play-icon">▶</span>
-                    <span class="pause-icon" style="display: none;">❚❚</span>
-                </button>
+                <button class="nav-button prev" onclick="navigate(-1)" aria-label="Previous book">&#8249;</button>
+                <button class="nav-button next" onclick="navigate(1)" aria-label="Next book">&#8250;</button>
             </div>
-            
+
+            <!-- Controls: play/pause and pagination dots, below the covers -->
+            <div class="coverflow-controls">
+                <button class="play-pause-button" id="playPauseBtn" onclick="toggleAutoplay()" aria-label="Play or pause the slideshow">
+                    <span class="play-icon">&#9654;</span>
+                    <span class="pause-icon" style="display: none;">&#10074;&#10074;</span>
+                </button>
+                <div class="dots-container" id="dots"></div>
+            </div>
         </div>
     </section>
 
-<br><br>
-<br><br>
-
-
-
-
-
-
-
     <!-- Resources -->
-    <section id="home" class="section">
-<br><br><br><br>
-<br><br>
-
-<center>
-<table width=80%>
-<tr>
-<td>
-
-<br>
-
-
-<hr>
-<center><h2 style="text-align:left; padding: 25px;">Greater Barrington Resources</h2></center>
-<br><br>
-
-<center>
-<table width=90%><tr><td width=50%>
-<h2 style="text-align:left;">Articles and Exerpts</h2><br><br>
-- <a href="downloads/FLJRchaps2-4.pdf"><i>Frontiers of the Lower James River, Part One</i>, Chaps. 2-4</a><br><br>
-- "Juan Pardo Expedition," from <i>Frontiers</i>, Chap. 5<br><br>
-- "Architects of an Arthurian Empire," from <i>Frontiers</i>, Chap. 6<br><br>
-<br>
-
-
-</td>
-
-<td width=50%>
-
-<h2 style="text-align:left;">Research Papers</h2><br><br>
-- <a href="downloads/FLJRchaps2-4.pdf">________ Postulates/Savannah River</a><br><br>
-</td>
-
-
-</tr></table>
-</center>
-
-
-<br><br>
-<br><br><br><br>
-<br><br><br><br>
-
-</td>
-</tr>
-
-</table></center>
-
-<br><br>
-
-</font>
-
+    <section id="resources" class="section">
+        <div class="resources-content">
+            <h2 class="resources-title">Greater Barrington Resources</h2>
+            <div class="resources-columns">
+                <div class="resources-column">
+                    <h3>Articles and Excerpts</h3>
+                    <ul class="resources-list">
+                        <li><a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer"><i>Frontiers of the Lower James River, Part One</i>, Chaps. 2-4</a></li>
+                        <li><span class="pending-link">"Juan Pardo Expedition," from <i>Frontiers</i>, Chap. 5</span></li>
+                        <li><a href="https://doi.org/10.5281/zenodo.23683295" target="_blank" rel="noopener noreferrer">"Architects of an Arthurian Empire," from <i>Frontiers</i>, Chap. 6</a></li>
+                    </ul>
+                </div>
+                <div class="resources-column">
+                    <h3>Research Papers</h3>
+                    <ul class="resources-list">
+                        <li><a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">________ Postulates/Savannah River</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
-
 
     <!-- News -->
     <section id="articles" class="section">
-<br><br><br><br>
+        <div class="news-content">
+            <h2 class="news-heading">News</h2>
 
-<center>
-<table width=66% style="background-color: black">
-<tr><td>
-<font color=white>
-<center><h1>News</h1></center>
-<br>
-<center>
+            <article class="news-item">
+                <h3 class="news-date">September 27th, 2026</h3>
+                <div class="news-body">
+                    <h4 class="news-title">Architects of an Arthurian Empire</h4>
+                    <p>Another excerpt from <i>Frontiers of the Lower James River</i>, this section comes from the beginning of chapter six, narrating Queen Elizabeth and her court as they began to organize England for an increased overseas presence for the first time. Fighting against the Spanish and Holy Roman empires which were then near the peak of their historic power, the English sought legal justifications, accurate maps, skilled sailors, and the supplies and money needed to compete with Spain in the New World. They would thus help ensure their survival from invasions, as if anticipating the soon-to-come Armada crises. The excerpt is available in multiple formats on <span class="pending-link">Archive.org</span>, and is also hosted on <span class="pending-link">Academia.edu</span>, <a href="https://doi.org/10.5281/zenodo.23683295" target="_blank" rel="noopener noreferrer">Zenodo</a>, and Greater Barrington's servers <a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">here</a>.</p>
+                </div>
+            </article>
 
-<hr>
-<h2 style="text-align:left; padding: 25px;">September 27th, 2026</h2><br><br>
-
-<table width=66%><tr><td>
-<font size=6>Architects of an Arthurian Empire</font><br><br>
-<font size=5>Another excerpt from <i>Frontiers of the Lower James River</i>, this section comes from the beginning of chapter six, narrating Queen Elizabeth and her court as they began to organize England for an increased overseas presence for the first time. Fighting against the Spanish and Holy Roman empires which were then near the peak of their historic power, the English sought legal justifications, accurate maps, skilled sailors, and the supplies and money needed to compete with Spain in the New World. They would thus help ensure their survival from invasions, as if anticipating the soon-to-come Armada crises. The excerpt is available in multiple formats on <a href="">Archive.org</a>, and is also hosted on <a href="">Academia.edu</a>, <a href="">Zenodo</a>, and Greater Barrington's servers <a href="files/fljr1chaps2-4.pdf">here</a>.
-<center><img src=""></img></center><br><br>
-</td></tr></table>
-
-
-<hr>
-<h2 style="text-align:left; padding: 25px;">September 26th, 2026</h2><br><br>
-
-<table width=66%><tr><td>
-<font size=6>Savannah River, Old Copper, and Mississippian Frontiers: Overlapping Boundaries Creating Ethnogenesis</font><br><br>
-<font size=5>The <i>Frontiers of the Lower James River</i> chapters 2 through 4 on the Savannah River, Old Copper, and Mississippian frontiers are now released for free online as introductory material to the series. The excerpt is available in multiple formats on <a href="">Archive.org</a>, and is also hosted on <a href="">Academia.edu</a>, <a href="">Zenodo</a>, and Greater Barrington's servers <a href="files/fljr1chaps2-4.pdf">here</a>.
-<center><img src=""></img></center><br><br>
-</td></tr></table>
-
-
-
-
-
-
-</font>
-
-<br><br>
-<br><br><br><br>
-<br><br><br><br>
-
-</td>
-</tr>
-
-</table></center>
-
-<br><br>
-
+            <article class="news-item">
+                <h3 class="news-date">September 26th, 2026</h3>
+                <div class="news-body">
+                    <h4 class="news-title">Savannah River, Old Copper, and Mississippian Frontiers: Overlapping Boundaries Creating Ethnogenesis</h4>
+                    <p>The <i>Frontiers of the Lower James River</i> chapters 2 through 4 on the Savannah River, Old Copper, and Mississippian frontiers are now released for free online as introductory material to the series. The excerpt is available in multiple formats on <span class="pending-link">Archive.org</span>, and is also hosted on <span class="pending-link">Academia.edu</span>, <a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">Zenodo</a>, and Greater Barrington's servers <a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">here</a>.</p>
+                </div>
+            </article>
+        </div>
     </section>
-
-
-
 
     <!-- Contact Section -->
     <section id="contact" class="section">
@@ -220,7 +155,7 @@
             <div class="contact-header">
                 <h2>Contact Form</h2>
             </div>
-            
+
             <div class="contact-container">
                 <div class="contact-info-section">
                     <h3>Newsletter</h3>
@@ -229,8 +164,7 @@
                     <p>Are you an author? Inquire about our editing, indexing, and other services.</p>
                     <h3>Questions and Comments</h3>
                     <p>We are open to other inquiries and considering manuscripts for publication.</p>
-                        </div>
-
+                </div>
 
                 <div class="contact-form-section">
                     <form class="contact-form" onsubmit="handleSubmit(event)">
@@ -243,7 +177,7 @@
                             <input type="email" id="email" name="email" required>
                         </div>
                         <div class="form-group">
-                        <label for="subject">Subject</label>
+                            <label for="subject">Subject</label>
                             <input type="text" id="subject" name="subject">
                         </div>
                         <div class="form-group">
@@ -251,21 +185,20 @@
                             <textarea id="message" name="message"></textarea>
                         </div>
                         <button type="submit" class="submit-btn">Send Message</button>
+                        <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
                     </form>
                 </div>
             </div>
         </div>
-
     </section>
 
-<center><font color=white><br>© 2026 Greater Barrington Press.<br><br></font></center>
+    <footer class="site-footer">&copy; 2026 Greater Barrington Press.</footer>
 
     <!-- Scroll to top button -->
     <div class="scroll-to-top" id="scrollToTop">
-        <span>↑</span>
+        <span>&uarr;</span>
     </div>
 
-<script src="scripts.js"></script>
-
+    <script src="scripts.js"></script>
 </body>
 </html>
