@@ -42,34 +42,42 @@
         const imageData = [
             {
                 title: "Sea Lore of King James His Era",
+                comingSoon: true,
                 description: "The 1609 shipwreck, Warwick's pirates, death of Sir Thomas Dale at sea, _____."
             },
             {
                 title: "Four Jamestown Founders",
+                comingSoon: true,
                 description: "The complete, annotated writings of captains Gosnold, Archer, Percy, and Wingfield."
             },
             {
                 title: "Putting Jamestown in Business",
+                comingSoon: true,
                 description: "Annotated writings of John Rolf, Thomas Dale, Ralph Hamor, and their colonial colleagues."
             },
             {
                 title: "Frontiers of the Lower James River, Part One",
+                comingSoon: false,
                 description: "Frontiers preceding Jamestown, from the ice age until 1606."
             },
             {
                 title: "Frontiers of the Lower James River, Part Two",
+                comingSoon: true,
                 description: "The frontiers of Jamestown's founding until 1619."
             },
             {
                 title: "Four Elizabethan Seafaring Plays",
+                comingSoon: true,
                 description: "A collection of seafaring plays involving sailors, pirates, shipwrecks, and foreign lands, first performed in London during the Elizabethan era until as late as 1605."
             },
             {
                 title: "Smith's Map of Virginia, Annotated",
+                comingSoon: true,
                 description: "A modern reprint of Captain John Smith's 1612 description and map of Virginia, annotated with new maps and diagrams."
             },
             {
                 title: "Prehistoric Discoveries in Wayne County, Michigan",
+                comingSoon: true,
                 description: "Reprint of a rare and otherwise out-of-print work from 1911 about the discovery of Michigan tablets, along with related material pertaining to the mysterious Midwestern mounds and their contents."
             },
         ];
@@ -127,6 +135,20 @@
                 item.style.zIndex = 100 - absOffset;
 
                 item.classList.toggle('active', index === currentIndex);
+
+                // "Coming Soon" ribbon on unreleased covers (flag set in imageData)
+                const cover = item.querySelector('.cover');
+                const wantsRibbon = !!(imageData[index] && imageData[index].comingSoon);
+                let ribbon = cover.querySelector('.coming-soon-ribbon');
+                if (wantsRibbon && !ribbon) {
+                    ribbon = document.createElement('span');
+                    ribbon.className = 'coming-soon-ribbon';
+                    ribbon.setAttribute('aria-label', 'Coming soon');
+                    ribbon.textContent = 'Coming Soon';
+                    cover.appendChild(ribbon);
+                } else if (!wantsRibbon && ribbon) {
+                    ribbon.remove();
+                }
             });
 
             dots.forEach((dot, index) => {
@@ -402,6 +424,93 @@
 
             window.location.href = mailto;
         }
+
+        // On This Day in History widget (data from on-this-day-data.js)
+        (function initOnThisDay() {
+            const heading = document.getElementById('otdHeading');
+            const note = document.getElementById('otdNote');
+            const entriesBox = document.getElementById('otdEntries');
+            if (!heading || !entriesBox || typeof ON_THIS_DAY_ENTRIES === 'undefined') return;
+
+            const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            const DAYS_BEFORE = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+            const dayOfYear = (m, d) => DAYS_BEFORE[m - 1] + d; // leap day ignored; fine for nearest-date search
+
+            // Group entries by month/day, in calendar order
+            const byDate = new Map();
+            ON_THIS_DAY_ENTRIES.forEach(e => {
+                const key = e.month * 100 + e.day;
+                if (!byDate.has(key)) byDate.set(key, { month: e.month, day: e.day, texts: [] });
+                byDate.get(key).texts.push(e.text);
+            });
+            const dates = Array.from(byDate.values()).sort((a, b) => (a.month - b.month) || (a.day - b.day));
+            if (!dates.length) return;
+
+            const today = new Date();
+            const todayMonth = today.getMonth() + 1;
+            const todayDay = today.getDate();
+            const todayLabel = MONTHS[todayMonth - 1] + ' ' + todayDay;
+            const todayDoy = dayOfYear(todayMonth, todayDay);
+
+            let index = dates.findIndex(d => d.month === todayMonth && d.day === todayDay);
+            const exact = index !== -1;
+            if (!exact) {
+                let best = Infinity;
+                dates.forEach((d, i) => {
+                    const doy = dayOfYear(d.month, d.day);
+                    const diff = Math.abs(doy - todayDoy);
+                    const dist = Math.min(diff, 365 - diff);
+                    const upcoming = doy >= todayDoy;
+                    // nearest date; on a tie, prefer the upcoming one
+                    if (dist < best || (dist === best && upcoming && index !== -1 && dayOfYear(dates[index].month, dates[index].day) < todayDoy)) {
+                        best = dist;
+                        index = i;
+                    }
+                });
+            }
+            const initialIndex = index;
+
+            function render() {
+                const d = dates[index];
+                const label = MONTHS[d.month - 1] + ' ' + d.day;
+                const isToday = d.month === todayMonth && d.day === todayDay;
+                heading.textContent = (isToday ? 'On This Day \u2014 ' : 'From the Archive \u2014 ') + label;
+                if (!exact && index === initialIndex && !isToday) {
+                    note.textContent = 'No entry for ' + todayLabel + ' yet \u2014 showing the nearest date in the archive.';
+                    note.hidden = false;
+                } else {
+                    note.hidden = true;
+                }
+                entriesBox.textContent = '';
+                d.texts.forEach(t => {
+                    const para = document.createElement('p');
+                    para.className = 'otd-entry';
+                    para.textContent = t;
+                    entriesBox.appendChild(para);
+                });
+            }
+
+            document.getElementById('otdPrev').addEventListener('click', () => {
+                index = (index - 1 + dates.length) % dates.length;
+                render();
+            });
+            document.getElementById('otdNext').addEventListener('click', () => {
+                index = (index + 1) % dates.length;
+                render();
+            });
+            const randomBtn = document.getElementById('otdRandom');
+            if (randomBtn) randomBtn.addEventListener('click', () => {
+                if (dates.length < 2) return;
+                let next = index;
+                while (next === index) next = Math.floor(Math.random() * dates.length);
+                index = next;
+                render();
+            });
+
+            render();
+        })();
+
 
         // Initialize
         updateCoverflow();

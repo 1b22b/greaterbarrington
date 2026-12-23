@@ -1290,3 +1290,346 @@ html {
     }
 }
 
+
+/* =====================================================================
+   Revision 2: steady carousel, dark Resources, About + On This Day,
+   "Coming Soon" ribbons
+   ===================================================================== */
+
+/* ---------- 1. Keep the title/description block a constant height ----------
+   The wrapper centres its column vertically, so a taller or shorter title
+   block would move the covers and arrows. Reserve room for the tallest
+   title + description at each breakpoint. */
+.info {
+    min-height: 232px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Make room for the taller reserved title block so the covers and
+   controls still fit in the first screen on desktop */
+:root {
+    --cover-h: clamp(280px, calc(100svh - 500px), 460px);
+}
+
+@media (max-width: 768px) {
+    .info {
+        min-height: 192px;
+    }
+}
+
+/* Arrows stay anchored to the vertical centre of the cover stage */
+.coverflow-container .nav-button {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.coverflow-container .nav-button:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ---------- 4. "Coming Soon" corner ribbon ---------- */
+.coverflow-item .cover .coming-soon-ribbon {
+    position: absolute;
+    top: 12%;
+    right: -19%;
+    width: 78%;
+    padding: 0.32em 0;
+    transform: rotate(45deg);
+    transform-origin: center;
+    background: linear-gradient(180deg, #1d2742 0%, #121a30 100%);
+    color: #e6c77a;
+    border-top: 1px solid rgba(230, 199, 122, 0.75);
+    border-bottom: 1px solid rgba(230, 199, 122, 0.75);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    font-family: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+    font-size: clamp(8px, calc(var(--cover-h) * 0.032), 15px);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ---------- 2. Resources: permanent dark mode, smaller body text ---------- */
+#resources {
+    background-color: #12161f;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 0%, #1b2130 0%, #12161f 62%);
+    background-repeat: repeat, no-repeat;
+    background-attachment: scroll;
+    background-size: 180px 180px, cover;
+    color: #e6e1d6;
+    font-size: 17px;
+}
+
+#resources .resources-content {
+    border-top-color: rgba(216, 182, 108, 0.35);
+}
+
+#resources .resources-title {
+    color: #f1ebdd;
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+#resources .resources-column h3 {
+    color: #e6c77a;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+}
+
+#resources .resources-list {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #e6e1d6;
+}
+
+#resources .resources-list li {
+    margin-bottom: 9px;
+}
+
+#resources .resources-list li::before {
+    color: #9a8a66;
+}
+
+#resources a {
+    color: #d8b66c;
+    text-decoration: underline;
+    text-decoration-color: rgba(216, 182, 108, 0.5);
+    text-underline-offset: 3px;
+}
+
+#resources a:hover,
+#resources a:focus-visible {
+    color: #f3d99a;
+    text-decoration-color: #f3d99a;
+}
+
+/* ---------- 3. About + On This Day in History ---------- */
+#about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 110px 24px 80px;
+    background-position: center;
+    background-color: #000;
+    color: #fff;
+}
+
+.about-content {
+    width: min(1000px, 100%);
+    background: rgba(8, 9, 12, 0.86);
+    color: #fff;
+    padding: 44px 56px 52px;
+    border: 1px solid rgba(216, 182, 108, 0.22);
+}
+
+.about-heading {
+    font-size: 48px;
+    font-weight: 500;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    margin-bottom: 28px;
+}
+
+.about-text {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.about-text p {
+    font-size: 22px;
+    line-height: 1.5;
+    color: #ece7dc;
+}
+
+.about-text p + p {
+    margin-top: 14px;
+}
+
+#about a {
+    color: #d8b66c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#about a:hover,
+#about a:focus-visible {
+    color: #f3d99a;
+}
+
+.otd-card {
+    margin: 36px auto 0;
+    max-width: 780px;
+    padding: 26px 32px 22px;
+    background:
+        linear-gradient(180deg, rgba(28, 31, 40, 0.96), rgba(18, 20, 27, 0.96));
+    border: 1px solid rgba(216, 182, 108, 0.45);
+    box-shadow: inset 0 0 0 4px rgba(8, 9, 12, 0.6), inset 0 0 0 5px rgba(216, 182, 108, 0.18);
+    color: #e6e1d6;
+    text-align: left;
+}
+
+.otd-kicker {
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c9a961;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.otd-heading {
+    font-size: 30px;
+    font-weight: 500;
+    text-align: center;
+    color: #f1ebdd;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.otd-note {
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+    color: #b9b2a3;
+    margin-bottom: 10px;
+}
+
+.otd-entries {
+    margin-top: 12px;
+    border-top: 1px solid rgba(216, 182, 108, 0.25);
+    padding-top: 14px;
+}
+
+.otd-entry {
+    font-size: 19px;
+    line-height: 1.5;
+    color: #e6e1d6;
+}
+
+.otd-entry + .otd-entry {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(216, 182, 108, 0.25);
+}
+
+.otd-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.otd-btn {
+    font-family: inherit;
+    font-size: 17px;
+    color: #e6c77a;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(216, 182, 108, 0.55);
+    border-radius: 4px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.otd-btn:hover,
+.otd-btn:focus-visible {
+    background: rgba(216, 182, 108, 0.16);
+    color: #f3d99a;
+}
+
+.otd-source {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #9d968a;
+}
+
+@media (max-width: 768px) {
+    #resources .resources-title {
+        font-size: 34px;
+    }
+
+    #resources .resources-column h3 {
+        font-size: 22px;
+    }
+
+    .about-content {
+        padding: 34px 26px 40px;
+    }
+
+    .about-heading {
+        font-size: 38px;
+    }
+
+    .about-text p {
+        font-size: 20px;
+    }
+
+    .otd-heading {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    #resources {
+        font-size: 16px;
+    }
+
+    #resources .resources-title {
+        font-size: 32px;
+        margin-bottom: 22px;
+    }
+
+    #resources .resources-column h3 {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    #resources .resources-list {
+        font-size: 16px;
+    }
+
+    #about {
+        padding: 90px 12px 50px;
+    }
+
+    .about-content {
+        padding: 26px 16px 30px;
+    }
+
+    .about-heading {
+        font-size: 32px;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+    }
+
+    .about-text p {
+        font-size: 19px;
+    }
+
+    .otd-card {
+        margin-top: 26px;
+        padding: 20px 16px 18px;
+    }
+
+    .otd-heading {
+        font-size: 24px;
+    }
+
+    .otd-entry {
+        font-size: 18px;
+    }
+}

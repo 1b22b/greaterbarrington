@@ -29,7 +29,7 @@
         <nav class="main-menu" id="mainMenu">
             <a href="#titles" class="menu-item active">Books</a>
             <a href="#resources" class="menu-item">Resources</a>
-            <a href="#articles" class="menu-item">News</a>
+            <a href="#about" class="menu-item">About</a>
             <a href="#contact" class="menu-item">Contact</a>
         </nav>
 
@@ -126,26 +126,27 @@
         </div>
     </section>
 
-    <!-- News -->
-    <section id="articles" class="section">
-        <div class="news-content">
-            <h2 class="news-heading">News</h2>
+    <!-- About (formerly News), with the On This Day in History widget -->
+    <section id="about" class="section">
+        <div class="about-content">
+            <h2 class="about-heading">About Greater Barrington Press</h2>
+            <div class="about-text">
+                <p>Greater Barrington Press is an independent publisher focused on early Virginia and Atlantic frontier history, primary-source editions, and historical research by Brian Bray. Its publications include <i>Frontiers of the Lower James River, Part One</i> (2026), with companion volumes, translations, and scholarly extracts forthcoming.</p>
+                <p>Genealogical and historical material related to the New River Valley and the surrounding region is available at <a href="https://newrivergenealogy.org/" target="_blank" rel="noopener noreferrer">NewRiverGenealogy.org</a>.</p>
+            </div>
 
-            <article class="news-item">
-                <h3 class="news-date">September 27th, 2026</h3>
-                <div class="news-body">
-                    <h4 class="news-title">Architects of an Arthurian Empire</h4>
-                    <p>Another excerpt from <i>Frontiers of the Lower James River</i>, this section comes from the beginning of chapter six, narrating Queen Elizabeth and her court as they began to organize England for an increased overseas presence for the first time. Fighting against the Spanish and Holy Roman empires which were then near the peak of their historic power, the English sought legal justifications, accurate maps, skilled sailors, and the supplies and money needed to compete with Spain in the New World. They would thus help ensure their survival from invasions, as if anticipating the soon-to-come Armada crises. The excerpt is available in multiple formats on <span class="pending-link">Archive.org</span>, and is also hosted on <span class="pending-link">Academia.edu</span>, <a href="https://doi.org/10.5281/zenodo.23683295" target="_blank" rel="noopener noreferrer">Zenodo</a>, and Greater Barrington's servers <a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">here</a>.</p>
+            <div class="otd-card" id="onThisDay">
+                <p class="otd-kicker">On This Day in History</p>
+                <h3 class="otd-heading" id="otdHeading"></h3>
+                <p class="otd-note" id="otdNote" hidden></p>
+                <div class="otd-entries" id="otdEntries" aria-live="polite"></div>
+                <div class="otd-controls">
+                    <button type="button" class="otd-btn" id="otdPrev" aria-label="Previous date in the archive">&#8249; Previous</button>
+                    <button type="button" class="otd-btn" id="otdRandom">Random</button>
+                    <button type="button" class="otd-btn" id="otdNext" aria-label="Next date in the archive">Next &#8250;</button>
                 </div>
-            </article>
-
-            <article class="news-item">
-                <h3 class="news-date">September 26th, 2026</h3>
-                <div class="news-body">
-                    <h4 class="news-title">Savannah River, Old Copper, and Mississippian Frontiers: Overlapping Boundaries Creating Ethnogenesis</h4>
-                    <p>The <i>Frontiers of the Lower James River</i> chapters 2 through 4 on the Savannah River, Old Copper, and Mississippian frontiers are now released for free online as introductory material to the series. The excerpt is available in multiple formats on <span class="pending-link">Archive.org</span>, and is also hosted on <span class="pending-link">Academia.edu</span>, <a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">Zenodo</a>, and Greater Barrington's servers <a href="https://doi.org/10.5281/zenodo.22983750" target="_blank" rel="noopener noreferrer">here</a>.</p>
-                </div>
-            </article>
+                <p class="otd-source">From the research notes of Brian Bray.</p>
+            </div>
         </div>
     </section>
 
@@ -199,6 +200,7 @@
         <span>&uarr;</span>
     </div>
 
+    <script src="on-this-day-data.js"></script>
     <script src="scripts.js"></script>
 </body>
 </html>
