@@ -45,12 +45,12 @@
                 description: "The 1609 shipwreck, Warwick's pirates, death of Sir Thomas Dale at sea, _____."
             },
             {
-                title: "Four Jamestown Founders: Annotated Writings of Gosnold, Archer, Percy, & Wingfield",
-                description: "The complete writings of four of Jamestown's founders, along with related letters and other writings."
+                title: "Four Jamestown Founders",
+                description: "The complete, annotated writings of captains Gosnold, Archer, Percy, and Wingfield."
             },
             {
-                title: "Sea Adventures in the Age of Elizabeth",
-                description: "First-hand accounts of some of the most harrowing voyages of Hawkins, Drake, Frobisher, Gilbert, Ralegh, Davis, Newport, and other early English sailors, with John Smith's Sea Grammar and a narrative of the 1588 Armada Crisis."
+                title: "Putting Jamestown in Business",
+                description: "Annotated writings of John Rolf, Thomas Dale, Ralph Hamor, and their colonial colleagues."
             },
             {
                 title: "Frontiers of the Lower James River, Part One",
